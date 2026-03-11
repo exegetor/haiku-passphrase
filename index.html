@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haiku Passphrase</title>
+
+  <!--
+    Haiku Passphrase Generator
+    ══════════════════════════
+    Generates strong, memorable passphrases in haiku form (5/7/5 syllables)
+    using grammar-constrained random word selection.
+
+    No login required. No data is sent anywhere. Everything runs in the
+    browser using window.crypto.getRandomValues() for secure randomness.
+
+    Source files:
+      index.html   — this page
+      style.css    — layout and typography
+      haiku.js     — generation algorithm and templates (start auditing here)
+      wordlist.js  — word data, grouped by part-of-speech and syllable count
+
+    To regenerate the word list from CMU Pronouncing Dictionary + WordNet:
+      node build/generate-wordlist.js
+    See build/README.md for instructions.
+  -->
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Haiku Passphrase</h1>
+    <p class="tagline">A strong passphrase you can actually remember</p>
+  </header>
+
+  <main>
+
+    <!-- ── Generated haiku ───────────────────────────────────────────── -->
+    <section id="haiku-section" aria-label="Generated haiku">
+      <div id="haiku-display" aria-live="polite">
+        <!-- Filled by haiku.js -->
+      </div>
+    </section>
+
+    <!-- ── Passphrase string ─────────────────────────────────────────── -->
+    <section id="passphrase-section">
+      <label for="passphrase-text" class="label">Your passphrase</label>
+      <p id="passphrase-text" class="passphrase-text" aria-live="polite"></p>
+      <p id="entropy-note" class="entropy-note"></p>
+    </section>
+
+    <!-- ── Buttons ───────────────────────────────────────────────────── -->
+    <div class="button-row">
+      <button id="regen-btn" type="button">Generate new</button>
+      <button id="copy-btn" type="button" class="secondary">Copy passphrase</button>
+    </div>
+
+  </main>
+
+  <!-- ── About section ─────────────────────────────────────────────────── -->
+  <section id="about">
+    <h2>How it works</h2>
+
+    <h3>Diceware, but shaped like a haiku</h3>
+    <p>
+      <a href="https://theworld.com/~reinhold/diceware.html" rel="noopener">Diceware</a>
+      passphrases work because humans can memorize a handful of random
+      words far more easily than a random string of characters.  This
+      generator takes the same idea and adds a layer: the words are
+      arranged into a <strong>5&thinsp;/&thinsp;7&thinsp;/&thinsp;5
+      syllable haiku</strong>.  The three-line rhythm gives your memory
+      an extra anchor without meaningfully reducing entropy.
+    </p>
+
+    <h3>Grammar-constrained selection</h3>
+    <p>
+      Each line follows a <em>part-of-speech template</em> — for example
+      <code>adjective&nbsp;(2) · noun&nbsp;(3)</code> or
+      <code>noun&nbsp;(2) · verb&nbsp;(3)</code>.  Several templates are
+      available for each line; one is chosen at random, then words are
+      drawn at random from the appropriate bucket in the word list.
+      Grammatical plausibility makes the passphrase easier to read and
+      recall.
+    </p>
+
+    <h3>Randomness source</h3>
+    <p>
+      All random selections use
+      <code>window.crypto.getRandomValues()</code> — the browser's
+      cryptographically secure pseudo-random number generator (CSPRNG).
+      Rejection sampling is used to avoid modulo bias.  See
+      <code>cryptoRandInt()</code> in <a href="haiku.js">haiku.js</a>.
+    </p>
+
+    <h3>Word list</h3>
+    <p>
+      The starter word list (<a href="wordlist.js">wordlist.js</a>) is a
+      curated set of ~1 000 common English words grouped by
+      part-of-speech and syllable count.  A larger list can be generated
+      from the
+      <a href="https://github.com/cmusphinx/cmudict" rel="noopener">CMU
+      Pronouncing Dictionary</a> (syllable counts) and
+      <a href="https://wordnet.princeton.edu/" rel="noopener">Princeton
+      WordNet</a> (part-of-speech).  See <code>build/README.md</code>
+      for instructions.
+    </p>
+
+    <h3>Entropy</h3>
+    <p>
+      Entropy depends on the number of words in each bucket.  With the
+      starter list, a typical haiku has roughly <strong>50–60 bits</strong>
+      of entropy.  The full CMU/WordNet list raises this significantly.
+      Run <code>estimateEntropy()</code> in the browser console to see the
+      current value.
+    </p>
+
+    <h3>Security advice</h3>
+    <ul>
+      <li>Use this passphrase <em>as-is</em>; do not substitute obvious
+          words or characters.</li>
+      <li>Each reload generates a fresh passphrase — do not reload until
+          you have written it down.</li>
+      <li>A passphrase manager is still recommended for high-security
+          accounts.</li>
+    </ul>
+
+    <h3>Code audit</h3>
+    <p>
+      The complete source is four small files with inline comments:
+    </p>
+    <ul>
+      <li><a href="haiku.js">haiku.js</a> — algorithm (~200 lines)</li>
+      <li><a href="wordlist.js">wordlist.js</a> — word data</li>
+      <li><a href="style.css">style.css</a> — presentation only</li>
+      <li><a href="index.html">index.html</a> — this page</li>
+    </ul>
+    <p>
+      There are no third-party libraries, no build pipeline, and no
+      minification.  What you see is what runs.
+    </p>
+  </section>
+
+  <footer>
+    <p>
+      No data is collected or transmitted.  Works offline after first load.
+    </p>
+  </footer>
+
+  <!--
+    Script loading order matters:
+      1. wordlist.js  — defines the WORDLIST constant
+      2. haiku.js     — uses WORDLIST; registers DOMContentLoaded handler
+  -->
+  <script src="wordlist.js"></script>
+  <script src="haiku.js"></script>
+
+</body>
+</html>

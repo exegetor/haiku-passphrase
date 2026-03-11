@@ -1,0 +1,255 @@
+/* style.css — Haiku Passphrase Generator
+   ────────────────────────────────────────
+   Design goals:
+   • Calm, readable; lets the haiku breathe
+   • Works on both desktop and mobile
+   • No external fonts or assets (fully offline-capable)
+   • High contrast for accessibility
+*/
+
+/* ── Reset & base ─────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:         #faf8f4;
+  --surface:    #ffffff;
+  --border:     #e2ddd6;
+  --text:       #2c2a27;
+  --muted:      #6b6560;
+  --accent:     #3d6b52;   /* muted green — nature-ish */
+  --accent-dim: #d0e4d9;
+  --danger:     #8b3a3a;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono:  "Courier New", Courier, monospace;
+  --font-sans:  system-ui, -apple-system, sans-serif;
+  --radius:     6px;
+  --max-width:  660px;
+}
+
+html {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────── */
+header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+header h1 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: normal;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+/* ── Haiku display ────────────────────────────────────────────────────── */
+#haiku-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+#haiku-display {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  line-height: 2.1;
+  min-height: 6.5rem;
+}
+
+.haiku-line {
+  display: block;
+}
+
+/* Subtle separator between lines (em-dash style) */
+.haiku-line + .haiku-line::before {
+  content: "";
+  display: block;
+  height: 0;
+}
+
+/* ── Passphrase text ──────────────────────────────────────────────────── */
+#passphrase-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.passphrase-text {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  word-break: break-all;
+  color: var(--text);
+  user-select: all;  /* single-click selects all */
+}
+
+.entropy-note {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────── */
+.button-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+button {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+/* Primary — "Generate new" */
+button:not(.secondary) {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+button:not(.secondary):hover,
+button:not(.secondary):focus-visible {
+  background: #2e5440;
+  border-color: #2e5440;
+}
+
+/* Secondary — "Copy passphrase" */
+button.secondary {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+button.secondary:hover,
+button.secondary:focus-visible {
+  background: var(--accent-dim);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── About section ────────────────────────────────────────────────────── */
+#about {
+  border-top: 1px solid var(--border);
+  padding-top: 2rem;
+}
+
+#about h2 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: normal;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+}
+
+#about h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+
+#about p,
+#about ul {
+  font-size: 0.92rem;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+#about ul {
+  padding-left: 1.4em;
+}
+
+#about li {
+  margin-bottom: 0.2rem;
+}
+
+#about a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+#about a:hover {
+  color: #2e5440;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--accent-dim);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+footer {
+  margin-top: 3rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ── Responsive adjustments ───────────────────────────────────────────── */
+@media (max-width: 480px) {
+  html { font-size: 16px; }
+
+  #haiku-display {
+    font-size: 1.2rem;
+    line-height: 2;
+  }
+
+  header h1 { font-size: 1.6rem; }
+
+  .button-row { flex-direction: column; }
+  .button-row button { width: 100%; text-align: center; }
+}
