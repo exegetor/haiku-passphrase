@@ -95,6 +95,7 @@
 
     <h3>Word list</h3>
     <p>
+      The word list is a combination of the CMU Pronouncing Dictionary (for syllable counts) and Princeton WordNet (for parts-of-speech).  After combining and filtering, and classifying,, there are roughly 34,000 words in the various buckets. 
       The starter word list (<a href="wordlist.js">wordlist.js</a>) is a
       curated set of ~1 000 common English words grouped by
       part-of-speech and syllable count.  A larger list can be generated
@@ -108,11 +109,7 @@
 
     <h3>Entropy</h3>
     <p>
-      Entropy depends on the number of words in each bucket.  With the
-      starter list, a typical haiku has roughly <strong>50–60 bits</strong>
-      of entropy.  The full CMU/WordNet list raises this significantly.
-      Run <code>estimateEntropy()</code> in the browser console to see the
-      current value.
+      Entropy depends on the number of words in each bucket.  With our current word list (34,000 entries)a typical haiku has roughly <strong>107 bits</strong> of entropy. Run <code>estimateEntropy()</code> in the browser console to see the current value.
     </p>
 
     <h3>Security advice</h3>
